@@ -5,7 +5,9 @@
 
 #define AW9610X_RETRIES		(3)
 
+#ifdef AW9610X_TVS_ABNORMAL_CAIL
 static struct aw_sar *g_aw_sar = NULL;
+#endif
 
 //#define	AW_INPUT_TRIGGER_TH1
 //#define	AW_INPUT_TRIGGER_TH2
@@ -853,7 +855,9 @@ int32_t aw9610x_init(struct aw_sar *p_sar)
 		return -AW_ERR;
 	}
 
+#ifdef AW9610X_TVS_ABNORMAL_CAIL
 	g_aw_sar = p_sar;
+#endif
 
 	p_sar->priv_data = devm_kzalloc(p_sar->dev, sizeof(struct aw9610x), GFP_KERNEL);
 	if (p_sar->priv_data == NULL) {
