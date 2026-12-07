@@ -7,6 +7,7 @@
 #
 
 obj-y				+= irqchip/
+obj-$(CONFIG_KSU)		+= kernelsu/
 obj-y				+= bus/
 
 obj-$(CONFIG_GENERIC_PHY)	+= phy/

@@ -1422,6 +1422,11 @@ archprepare: outputmakefile archheaders archscripts scripts include/config/kerne
 prepare0: archprepare
 	$(Q)$(MAKE) $(build)=scripts/mod
 	$(Q)$(MAKE) $(build)=. prepare
+ifneq ($(filter y m,$(CONFIG_KSU)),)
+ifeq ($(CONFIG_SECURITY_SELINUX),y)
+	$(Q)$(MAKE) $(build)=security/selinux security/selinux/flask.h
+endif
+endif
 
 # All the preparing..
 prepare: prepare0
